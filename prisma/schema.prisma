@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model Sensor {
+  id       String    @id
+  name     String
+  location String
+  readings Reading[]
+}
+
+model Reading {
+  id        Int      @id @default(autoincrement())
+  sensor_id String
+  value     Float
+  unit      String
+  timestamp DateTime
+
+  sensor    Sensor   @relation(fields: [sensor_id], references: [id])
+}
